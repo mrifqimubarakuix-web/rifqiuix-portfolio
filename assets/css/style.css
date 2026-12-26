@@ -393,7 +393,7 @@ body.menu-open .menu-panel {
 
 @media (min-width: 700px) {
   .client-logo-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 3.5rem 2rem;
   }
 }
@@ -415,19 +415,10 @@ body.menu-open .menu-panel {
    is then dimmed by the opacity above, so the set reads as one system. */
 .client-logo img {
   height: auto;
-  max-height: 40px;
+  max-height: var(--h, 40px);
   width: auto;
-  max-width: min(200px, 100%);
+  max-width: min(204px, 100%);
   filter: brightness(0) invert(1);
-}
-
-/* Text placeholder shown until the real logo file is added. */
-.client-logo span {
-  font-size: var(--fs-base);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-align: center;
-  color: var(--fg);
 }
 
 /* ---------- Case study pages ---------- */

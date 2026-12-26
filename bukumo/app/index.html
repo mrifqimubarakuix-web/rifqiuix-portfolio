@@ -161,7 +161,7 @@ const P = [
   ['kafe-baca', 'Kafe Baca', 'Kafe', .4, 119.6, 307.7], ['gramedia-panakkukang', 'Gramedia Mal Panakkukang', 'Toko buku', .9, 127, 287.4],
   ['walka', 'Walka Toko Kopi & Buku', 'Toko buku & kafe', 1.4, 156.6, 306.9], ['kampung-buku', 'Kampung Buku Ininnawa', 'Toko buku & kafe', 2.6, 143, 262.4],
   ['alfarabi', 'Alfarabi', 'Toko buku', 3.1, 63.5, 359.6], ['toha-putra', 'Toha Putra', 'Toko buku', 3.3, 75.5, 361],
-  ['gramedia-pettarani', 'Gramedia Pettarani', 'Toko buku', 3.4, 93, 236.4], ['arena-ilmu', 'Arena Ilmu', 'Toko buku', 4, 32.7, 249],
+  ['gramedia-pettarani', 'Gramedia Pettarani', 'Toko buku', 3.4, 93, 236.4], ['rouna', 'Rouna Coffee', 'Kafe', 3.4, 94.4, 237], ['arena-ilmu', 'Arena Ilmu', 'Toko buku', 4, 32.7, 249],
   ['bina-ilmu', 'Bina Ilmu', 'Toko buku', 4, 20, 240], ['perpus-kota', 'Perpustakaan Umum Kota', 'Perpustakaan', 4.1, 46.2, 213.3],
   ['dunia-ilmu', 'Dunia Ilmu', 'Toko buku', 4.2, 20.2, 242.4], ['kedai-baca', 'Kedai Baca Sipakainga', 'Kafe', 4.3, 34, 221],
   ['merahitam', 'Pustaka Merahitam', 'Toko buku', 5.2, 48.7, 412.6], ['gramedia-ratu', 'Gramedia Mal Ratu Indah', 'Toko buku', 5.4, 5.2, 267.2],
@@ -222,7 +222,7 @@ const PB = (f, k) => `<svg class="body" viewBox="0 0 36 46" aria-hidden="true"><
 const pool = new Map(), labW = {};
 function pins() {
   const items = [], singles = [], keep = new Set();
-  if (mode === 'city') { for (const p of P) { if (p.id === sel) continue; const x = sx(p.x), y = sy(p.y), c = items.find(c => Math.hypot(c.x - x, c.y - y) < 40); if (c) { c.m.push(p); c.x += (x - c.x) / c.m.length; c.y += (y - c.y) / c.m.length; } else items.push({ x, y, m: [p] }); } }
+  if (mode === 'city') { for (const p of P) { if (p.id === sel) continue; const x = sx(p.x), y = sy(p.y), c = items.find(c => Math.hypot(c.x - x, c.y - y) < (cam.s > 14 ? 24 : 40)); if (c) { c.m.push(p); c.x += (x - c.x) / c.m.length; c.y += (y - c.y) / c.m.length; } else items.push({ x, y, m: [p] }); } }
   if (sel) { const p = by(sel); items.push({ x: sx(p.x), y: sy(p.y), m: [p], sel: 1 }); }
   const boxes = [];
   for (const c of items) {

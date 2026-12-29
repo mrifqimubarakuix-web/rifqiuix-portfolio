@@ -172,7 +172,7 @@ const P = [
   ['alfarabi', 'Alfarabi', 'Toko buku', 3.1, 63.5, 359.6], ['toha-putra', 'Toha Putra', 'Toko buku', 3.3, 75.5, 361],
   ['gramedia-pettarani', 'Gramedia Pettarani', 'Toko buku', 3.4, 93, 236.4], ['rouna', 'Rouna Coffee', 'Kafe', 3.4, 94.4, 237], ['arena-ilmu', 'Arena Ilmu', 'Toko buku', 4, 32.7, 249],
   ['bina-ilmu', 'Bina Ilmu', 'Toko buku', 4, 20, 240], ['perpus-kota', 'Perpustakaan Umum Kota', 'Perpustakaan', 4.1, 46.2, 213.3],
-  ['dunia-ilmu', 'Dunia Ilmu', 'Toko buku', 4.2, 20.2, 242.4], ['kedai-baca', 'Kedai Baca Sipakainga', 'Kafe', 4.3, 34, 221],
+  ['dunia-ilmu', 'Dunia Ilmu', 'Toko buku', 4.2, 20.2, 242.4], ['socius', 'Socius', 'Toko buku', 4.2, 76.4, 381.7], ['kedai-baca', 'Kedai Baca Sipakainga', 'Kafe', 4.3, 34, 221],
   ['merahitam', 'Pustaka Merahitam', 'Toko buku', 5.2, 48.7, 412.6], ['gramedia-ratu', 'Gramedia Mal Ratu Indah', 'Toko buku', 5.4, 5.2, 267.2],
   ['perpus-makassar', 'Perpustakaan Umum Makassar', 'Perpustakaan', 6.2, -23.4, 226.5], ['dialektika', 'Dialektika', 'Toko buku', 7.5, 281, 200],
   ['katakerja', 'Katakerja', 'Perpustakaan', 8.9, 333.3, 234.7]
@@ -187,6 +187,7 @@ const P = [
 Object.assign(P.find(p => p.id === 'dialektika'), { hours: '10.00 sampai 23.00' });
 /* Cabang ini belum ada di Google Maps, arahnya lewat Gramedia di sebelahnya */
 P.find(p => p.id === 'rouna').q = 'Gramedia Pettarani';
+Object.assign(P.find(p => p.id === 'socius'), { hours: '08.00 sampai 24.00', q: 'Socius Bookstore' });
 Object.assign(P.find(p => p.id === 'gramedia-pettarani'), { hours: '09.00 sampai 22.00' });
 const by = id => P.find(p => p.id === id), kmf = n => String(n.toFixed(1)).replace('.', ',') + ' km';
 const FI = { 'Beli buku': 'shopping-bag', 'Kafe': 'coffee', 'Baca di tempat': 'book-open', 'Pinjam buku': 'history' };
